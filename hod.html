@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HOD Portal — Muteremuko VTC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="portal.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <img src="https://munroemil6-bot.github.io/Mutermko-VTC/logo.jpeg" class="nav-logo" alt="MVTC"
+         onerror="this.style.background='var(--brick-red)';this.removeAttribute('onerror')"/>
+    <div class="nav-title"><strong>Muteremuko VTC</strong><span>HOD Portal</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="https://munroemil6-bot.github.io/Mutermko-VTC/index.html" target="_blank">Home</a>
+    <a href="https://munroemil6-bot.github.io/Mutermko-VTC/departments.html" target="_blank">Departments</a>
+  </div>
+  <div class="nav-right">
+    <button class="signin-btn" onclick="signOut()">Sign Out</button>
+    <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="https://munroemil6-bot.github.io/Mutermko-VTC/index.html" target="_blank">🏠 Home</a>
+  <a href="#" onclick="signOut()">🚪 Sign Out</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="dash-topbar">
+  <div class="dash-user-info">
+    <div class="dash-avatar" id="h-avatar" style="background:var(--maroon);color:var(--gold-light)">HD</div>
+    <div>
+      <div class="dash-uname" id="h-name">Department Head</div>
+      <div class="dash-urole" id="h-dept-tag">HOD Portal</div>
+    </div>
+  </div>
+  <button class="dash-signout" onclick="signOut()">Sign Out</button>
+</div>
+
+<!-- LAYOUT -->
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">HOD Panel</div>
+      <div class="sidebar-item active" id="hn-grades" onclick="showHodPage('grades')">
+        <span class="sidebar-item-icon">📋</span> Enter Grades
+      </div>
+      <div class="sidebar-item" id="hn-students" onclick="showHodPage('students')">
+        <span class="sidebar-item-icon">👥</span> My Students
+      </div>
+      <div class="sidebar-item" id="hn-submit" onclick="showHodPage('submit')">
+        <span class="sidebar-item-icon">📤</span> Submit to Principal
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+
+    <!-- ── ENTER GRADES ── -->
+    <div class="page show" id="hp-grades">
+      <div class="page-title" id="hod-dept-title">Department Grades</div>
+      <div class="page-sub">Enter exam scores for each student. Save each row, then submit to Principal when done.</div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Term I 2026 — Exam Score Entry</h3>
+          <button class="push-btn" id="push-btn-top" onclick="doPushToPrincipal()">📤 Submit to Principal</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead id="hod-thead"></thead>
+            <tbody id="hod-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:.75rem">
+        Enter scores 0–100 for each student. Click <strong>Save</strong> on each row then use <strong>Submit to Principal</strong> when all rows are complete.
+      </p>
+    </div>
+
+    <!-- ── MY STUDENTS ── -->
+    <div class="page" id="hp-students">
+      <div class="page-title">My Students</div>
+      <div class="page-sub">All students registered in your department</div>
+      <div class="card">
+        <div class="card-head"><h3 id="hod-students-count">Students</h3></div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Adm. No.</th><th>Course</th><th>Email</th><th>Status</th></tr></thead>
+            <tbody id="hod-students-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SUBMIT TO PRINCIPAL ── -->
+    <div class="page" id="hp-submit">
+      <div class="page-title">Submit to Principal</div>
+      <div class="page-sub">Push completed grade sheet to muteremukovtc@gmail.com for approval and release</div>
+      <div class="card" style="padding:1.5rem;max-width:520px">
+        <div style="display:flex;align-items:center;gap:14px;padding:1rem;background:var(--cream);border-radius:var(--radius-lg);margin-bottom:1.25rem;border-left:4px solid var(--brick-red)">
+          <div style="font-size:28px">📤</div>
+          <div>
+            <div style="font-weight:700;font-family:var(--font-heading);font-size:14px;letter-spacing:.04em">Submit Grades to Principal</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:3px">Once submitted, the Principal (<strong>muteremukovtc@gmail.com</strong>) will review all scores and release them to students. You can still update scores before release.</div>
+          </div>
+        </div>
+        <div id="hod-submit-status" style="background:var(--gold-pale);border:1px solid var(--cream-dark);border-radius:var(--radius-lg);padding:.9rem 1rem;font-size:13px;color:var(--text-mid);margin-bottom:1.25rem;font-family:var(--font-body)">
+          ⏳ Not yet submitted for this term.
+        </div>
+        <button class="push-btn" style="width:100%;padding:13px" onclick="doPushToPrincipal()">
+          📤 Submit All Grades to Principal
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-logo">Muteremuko VTC</div>
+  <p>Khalaba Ward · Bungoma County · <a href="mailto:muteremukovtc@gmail.com">muteremukovtc@gmail.com</a></p>
+  <p class="site-footer-sub">© 2026 Muteremuko VTC — County Government of Bungoma</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="portal.js"></script>
+<script>
+  let hodDept = null;
+
+  const sess = requireSession('hod');
+  if(sess){
+    const info = HOD_ACCOUNTS[sess.email];
+    if(!info){ signOut(); }
+    else {
+      hodDept = info.dept;
+      document.getElementById('h-avatar').textContent  = info.dept.slice(0,2).toUpperCase();
+      document.getElementById('h-name').textContent    = info.name;
+      document.getElementById('h-dept-tag').textContent= `Head of Department · ${DEPT_NAMES[info.dept]}`;
+      document.getElementById('hod-dept-title').textContent = `${DEPT_NAMES[info.dept]} — Grade Entry`;
+      refreshHODGrades(hodDept);
+      refreshHODStudents(hodDept);
+      refreshHODSubmitStatus(hodDept);
+    }
+  }
+
+  function refreshHODSubmitStatus(dept){
+    const sub = getSubmitted();
+    const el  = document.getElementById('hod-submit-status');
+    if(!el) return;
+    el.innerHTML = sub[dept]
+      ? '✅ <strong>Grades submitted</strong> — awaiting Principal approval. You can still update scores above.'
+      : '⏳ Not yet submitted for this term. Enter all scores then click Submit.';
+  }
+
+  function doPushToPrincipal(){
+    if(!hodDept) return;
+    pushToPrincipal(hodDept);
+    refreshHODSubmitStatus(hodDept);
+  }
+</script>
+</body>
+</html>

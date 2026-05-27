@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Student Portal — Muteremuko VTC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="portal.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <img src="https://munroemil6-bot.github.io/Mutermko-VTC/logo.jpeg" class="nav-logo" alt="MVTC"
+         onerror="this.style.background='var(--brick-red)';this.removeAttribute('onerror')"/>
+    <div class="nav-title"><strong>Muteremuko VTC</strong><span>Student Portal</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="https://munroemil6-bot.github.io/Mutermko-VTC/index.html" target="_blank">Home</a>
+    <a href="https://munroemil6-bot.github.io/Mutermko-VTC/courses.html" target="_blank">Courses</a>
+    <a href="https://munroemil6-bot.github.io/Mutermko-VTC/departments.html" target="_blank">Departments</a>
+  </div>
+  <div class="nav-right">
+    <button class="signin-btn" onclick="signOut()">Sign Out</button>
+    <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="https://munroemil6-bot.github.io/Mutermko-VTC/index.html" target="_blank">🏠 Home</a>
+  <a href="https://munroemil6-bot.github.io/Mutermko-VTC/courses.html" target="_blank">📚 Courses</a>
+  <a href="#" onclick="signOut()">🚪 Sign Out</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="dash-topbar">
+  <div class="dash-user-info">
+    <div class="dash-avatar" id="s-avatar">JD</div>
+    <div>
+      <div class="dash-uname" id="s-name">Loading...</div>
+      <div class="dash-urole" id="s-role-tag">Student</div>
+    </div>
+  </div>
+  <button class="dash-signout" onclick="signOut()">Sign Out</button>
+</div>
+
+<!-- LAYOUT -->
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Portal</div>
+      <div class="sidebar-item active" id="sn-overview" onclick="showStudentPage('overview')">
+        <span class="sidebar-item-icon">📊</span> Overview
+      </div>
+      <div class="sidebar-item" id="sn-grades" onclick="showStudentPage('grades')">
+        <span class="sidebar-item-icon">📋</span> My Grades
+      </div>
+      <div class="sidebar-item" id="sn-attendance" onclick="showStudentPage('attendance')">
+        <span class="sidebar-item-icon">📅</span> Attendance
+      </div>
+      <div class="sidebar-item" id="sn-report" onclick="showStudentPage('report')">
+        <span class="sidebar-item-icon">🖨️</span> Report Card
+      </div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <div class="sidebar-item" id="sn-profile" onclick="showStudentPage('profile')">
+        <span class="sidebar-item-icon">👤</span> My Profile
+      </div>
+      <div class="sidebar-item" id="sn-notices" onclick="showStudentPage('notices')">
+        <span class="sidebar-item-icon">📢</span> Notices
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="page show" id="sp-overview">
+      <div class="page-title" id="sp-welcome">Good day!</div>
+      <div class="page-sub" id="sp-course-tag">Loading course info...</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-label">Admission No.</div>
+          <div class="stat-card-val" style="font-size:15px;font-family:monospace" id="s-adm-no">—</div>
+          <div class="stat-card-sub">Student ID</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Average Score</div>
+          <div class="stat-card-val" id="s-avg">—</div>
+          <div class="stat-card-sub">This term</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Attendance</div>
+          <div class="stat-card-val" id="s-attend-pct">—</div>
+          <div class="stat-card-sub">This term</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Grade Status</div>
+          <div class="stat-card-val" style="font-size:14px" id="s-grade-status-stat">Pending</div>
+          <div class="stat-card-sub">Results release</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div class="dash-section-label">Recent Activity</div>
+          <div class="activity-list">
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--green-ok)"></div>
+              <div class="act-body"><div class="act-txt">Signed into student portal</div><div class="act-sub">Just now</div></div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--blue)"></div>
+              <div class="act-body"><div class="act-txt">Term I exam timetable published</div><div class="act-sub">2 days ago</div></div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--gold)"></div>
+              <div class="act-body"><div class="act-txt">Term II fee payment reminder</div><div class="act-sub">5 days ago</div></div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--text-muted)"></div>
+              <div class="act-body"><div class="act-txt">Account created</div><div class="act-sub" id="s-act-created">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="dash-section-label">Quick Notices</div>
+          <div class="activity-list">
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--red-err)"></div>
+              <div class="act-body"><div class="act-txt">Term I results pending approval</div><div class="act-sub">Check grades tab</div></div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--blue)"></div>
+              <div class="act-body"><div class="act-txt">Term II registration open</div><div class="act-sub">Visit admissions office</div></div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--gold)"></div>
+              <div class="act-body"><div class="act-txt">NITA exams — July 2026</div><div class="act-sub">Practicals due 30 June</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GRADES ── -->
+    <div class="page" id="sp-grades">
+      <div class="page-title">My Exam Results</div>
+      <div class="page-sub">Term I — January to April 2026</div>
+      <div class="card">
+        <div class="card-head">
+          <h3 id="s-grades-dept-label">My Department</h3>
+          <span class="badge gold" id="s-grade-badge">Pending Release</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Subject</th><th>Max Marks</th><th>Score</th><th>Grade</th><th>Remarks</th></tr></thead>
+            <tbody id="s-grade-body">
+              <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:2.5rem">
+                ⏳ Results not yet released. The Principal will make them available after HOD submission.
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ATTENDANCE ── -->
+    <div class="page" id="sp-attendance">
+      <div class="page-title">Attendance Record</div>
+      <div class="page-sub">Term I 2026 — January to April</div>
+      <div class="stats-row" style="margin-bottom:1.25rem">
+        <div class="stat-card"><div class="stat-card-label">Days Present</div><div class="stat-card-val" id="a-present">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">Days Absent</div><div class="stat-card-val" style="color:var(--red-err)" id="a-absent">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">Attendance %</div><div class="stat-card-val" id="a-pct">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">School Days</div><div class="stat-card-val" id="a-total">—</div></div>
+      </div>
+      <div class="card" style="padding:1.25rem">
+        <div class="dash-section-label" style="margin-bottom:.75rem">Daily Attendance — Term I 2026</div>
+        <div class="attend-grid" id="attend-grid"></div>
+        <div class="attend-legend">
+          <div style="display:flex;align-items:center;gap:5px"><div class="attend-legend-dot" style="background:var(--green-light)"></div>Present</div>
+          <div style="display:flex;align-items:center;gap:5px"><div class="attend-legend-dot" style="background:var(--red-light)"></div>Absent</div>
+          <div style="display:flex;align-items:center;gap:5px"><div class="attend-legend-dot" style="background:var(--cream)"></div>Holiday/Weekend</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORT CARD ── -->
+    <div class="page" id="sp-report">
+      <div class="page-title">Report Card</div>
+      <div class="page-sub">Printable academic report — Term I 2026</div>
+      <div style="margin-bottom:1rem" class="no-print">
+        <button onclick="window.print()" style="background:var(--brick-red);color:var(--white);border:none;padding:10px 20px;border-radius:var(--radius);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font-heading);letter-spacing:.08em;text-transform:uppercase">
+          🖨️ Print Report Card
+        </button>
+      </div>
+      <div class="report-card">
+        <div class="report-header">
+          <img src="https://munroemil6-bot.github.io/Mutermko-VTC/logo.jpeg" class="report-logo" alt="MVTC" onerror="this.style.display='none'"/>
+          <div class="report-school">
+            <h2>Muteremuko Vocational Training Centre</h2>
+            <p>Khalaba Ward, Bungoma County · Tel: 0703 966 177<br/>muteremukovtc@gmail.com</p>
+          </div>
+          <div class="report-term">Term I<br/><strong>2026</strong></div>
+        </div>
+        <div class="report-student-info">
+          <div class="report-field"><div class="report-field-label">Full Name</div><div class="report-field-val" id="r-name">—</div></div>
+          <div class="report-field"><div class="report-field-label">Admission No.</div><div class="report-field-val" id="r-adm">—</div></div>
+          <div class="report-field"><div class="report-field-label">Course</div><div class="report-field-val" id="r-course">—</div></div>
+          <div class="report-field"><div class="report-field-label">Department</div><div class="report-field-val" id="r-dept">—</div></div>
+        </div>
+        <table style="margin-bottom:.75rem">
+          <thead><tr><th>Subject</th><th>Score (%)</th><th>Grade</th><th>Remarks</th></tr></thead>
+          <tbody id="r-tbody"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.5rem">Grades not yet released</td></tr></tbody>
+        </table>
+        <div class="report-summary">
+          <div class="report-sum-box"><div class="report-sum-val" id="r-avg">—</div><div class="report-sum-label">Average</div></div>
+          <div class="report-sum-box"><div class="report-sum-val" id="r-grade">—</div><div class="report-sum-label">Overall Grade</div></div>
+          <div class="report-sum-box"><div class="report-sum-val" id="r-attend">—</div><div class="report-sum-label">Attendance</div></div>
+        </div>
+        <div class="report-remark" id="r-remark">Results pending Principal approval. This report card will be updated upon release.</div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div class="page" id="sp-profile">
+      <div class="page-title">My Profile</div>
+      <div class="page-sub">Your portal account information</div>
+      <div class="card" style="padding:1.5rem;max-width:480px">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--cream-dark)">
+          <div style="width:60px;height:60px;border-radius:50%;background:var(--brick-red);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;font-family:var(--font-display)" id="p-avatar-big">JD</div>
+          <div>
+            <div style="font-size:17px;font-weight:700;font-family:var(--font-display)" id="p-fullname">—</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="p-email-disp">—</div>
+            <div style="margin-top:6px"><span class="badge maroon">Student</span></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:0;font-size:13px">
+          <div style="display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--cream-dark)"><span style="color:var(--text-muted)">Admission No.</span><strong id="p-adm">—</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--cream-dark)"><span style="color:var(--text-muted)">Course</span><strong id="p-course">—</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--cream-dark)"><span style="color:var(--text-muted)">Department</span><strong id="p-dept">—</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--cream-dark)"><span style="color:var(--text-muted)">Email</span><strong id="p-email">—</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.65rem 0"><span style="color:var(--text-muted)">Registered</span><strong id="p-created">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOTICES ── -->
+    <div class="page" id="sp-notices">
+      <div class="page-title">Notice Board</div>
+      <div class="page-sub">Latest announcements from the administration</div>
+      <div class="notices">
+        <div class="notice urgent"><div class="notice-icon">🔴</div><div><div class="notice-title">Term I Results — Pending</div><div class="notice-body">Grades are being reviewed by the Principal. They will appear in your Grades tab once released.</div><div class="notice-date">20 May 2026</div></div></div>
+        <div class="notice info"><div class="notice-icon">📘</div><div><div class="notice-title">Term II Registration Open</div><div class="notice-body">KSh 7,500 via KCB Paybill 522522, A/C 1238473288. Bring receipt to admissions.</div><div class="notice-date">15 May 2026</div></div></div>
+        <div class="notice gold"><div class="notice-icon">📋</div><div><div class="notice-title">NITA Examinations — July 2026</div><div class="notice-body">Practical assessments must be completed before 30 June 2026. See your HOD for details.</div><div class="notice-date">10 May 2026</div></div></div>
+        <div class="notice"><div class="notice-icon">💳</div><div><div class="notice-title">Student ID Cards Ready</div><div class="notice-body">Students who paid the KSh 100 ID fee can collect from the administration office.</div><div class="notice-date">5 May 2026</div></div></div>
+      </div>
+    </div>
+
+  </div><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-logo">Muteremuko VTC</div>
+  <p>Student portal for verified learners to access registration information, view released grades, and stay connected with the Principal-approved academic workflow.</p>
+  <p>Khalaba Ward · Bungoma County · <a href="mailto:muteremukovtc@gmail.com">muteremukovtc@gmail.com</a></p>
+  <p class="site-footer-sub">© 2026 Muteremuko VTC — County Government of Bungoma</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="portal.js"></script>
+<script>
+  // Guard — redirect if no session
+  const sess = requireSession('student');
+  if(sess){
+    const users = getUsers();
+    const user  = users[sess.email];
+    if(!user){ signOut(); }
+    else {
+      // Populate topbar
+      document.getElementById('s-avatar').textContent  = initials(user.name);
+      document.getElementById('s-name').textContent    = user.name;
+      document.getElementById('s-role-tag').textContent= `Student · ${user.course}`;
+      // Overview stats
+      document.getElementById('s-adm-no').textContent  = user.adm;
+      document.getElementById('sp-welcome').textContent = `Good day, ${user.name.split(' ')[0]}!`;
+      document.getElementById('sp-course-tag').textContent = `${user.course} · ${DEPT_NAMES[user.dept]||''}`;
+      document.getElementById('s-act-created').textContent = new Date(user.created).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      // Profile page
+      document.getElementById('p-avatar-big').textContent = initials(user.name);
+      document.getElementById('p-fullname').textContent = user.name;
+      document.getElementById('p-email-disp').textContent = user.email;
+      document.getElementById('p-adm').textContent    = user.adm;
+      document.getElementById('p-course').textContent = user.course;
+      document.getElementById('p-dept').textContent   = DEPT_NAMES[user.dept]||'—';
+      document.getElementById('p-email').textContent  = user.email;
+      document.getElementById('p-created').textContent= new Date(user.created).toLocaleDateString('en-GB',{dateStyle:'medium'});
+      // Load data
+      refreshStudentGrades(user);
+      renderAttendance(user);
+      refreshReport(user);
+    }
+  }
+</script>
+</body>
+</html>

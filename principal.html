@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Principal Portal — Muteremuko VTC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="portal.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <img src="https://munroemil6-bot.github.io/Mutermko-VTC/logo.jpeg" class="nav-logo" alt="MVTC"
+         onerror="this.style.background='var(--brick-red)';this.removeAttribute('onerror')"/>
+    <div class="nav-title"><strong>Muteremuko VTC</strong><span>Principal Portal</span></div>
+  </a>
+  <div class="nav-links"></div>
+  <div class="nav-right">
+    <button class="signin-btn" onclick="signOut()">Sign Out</button>
+    <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="signOut()">🚪 Sign Out</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="dash-topbar">
+  <div class="dash-user-info">
+    <div class="dash-avatar" style="background:var(--deep-maroon);color:var(--gold-light);font-size:18px">P</div>
+    <div>
+      <div class="dash-uname">Principal</div>
+      <div class="dash-urole">muteremukovtc@gmail.com · Full Administrative Access</div>
+    </div>
+  </div>
+  <button class="dash-signout" onclick="signOut()">Sign Out</button>
+</div>
+
+<!-- LAYOUT -->
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Principal Panel</div>
+      <div class="sidebar-item active" id="pn-overview" onclick="showPrincipalPage('overview')">
+        <span class="sidebar-item-icon">📊</span> Overview
+      </div>
+      <div class="sidebar-item" id="pn-dept-accounts" onclick="showPrincipalPage('dept-accounts')">
+        <span class="sidebar-item-icon">🏫</span> Departmental Accounts
+      </div>
+      <div class="sidebar-item" id="pn-course-accounts" onclick="showPrincipalPage('course-accounts')">
+        <span class="sidebar-item-icon">📚</span> Course Accounts
+      </div>
+      <div class="sidebar-item" id="pn-grades" onclick="showPrincipalPage('grades')">
+        <span class="sidebar-item-icon">📄</span> Submission Preview
+      </div>
+      <div class="sidebar-item" id="pn-pending" onclick="showPrincipalPage('pending')">
+        <span class="sidebar-item-icon">⏳</span> Pending Signups
+      </div>
+      <div class="sidebar-item" id="pn-release" onclick="showPrincipalPage('release')">
+        <span class="sidebar-item-icon">✅</span> Release Results
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="page show" id="pp-overview">
+      <div class="page-title">Principal Dashboard</div>
+      <div class="page-sub">Muteremuko VTC — Academic Overview · Term I 2026</div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Students</div>
+          <div class="stat-card-val" id="p-total">0</div>
+          <div class="stat-card-sub">Enrolled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Departments</div>
+          <div class="stat-card-val">4</div>
+          <div class="stat-card-sub">Active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Submitted</div>
+          <div class="stat-card-val" id="p-submitted" style="color:var(--gold)">0</div>
+          <div class="stat-card-sub">Awaiting review</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Released</div>
+          <div class="stat-card-val" id="p-released" style="color:var(--green-ok)">0</div>
+          <div class="stat-card-sub">Visible to students</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Pending</div>
+          <div class="stat-card-val" id="p-pending" style="color:var(--red-err)">0</div>
+          <div class="stat-card-sub">Need release</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div class="dash-section-label">Department Submission Status</div>
+          <div class="card" style="overflow:hidden" id="p-dept-status"></div>
+        </div>
+        <div>
+          <div class="dash-section-label">Quick Actions</div>
+          <div class="card" style="padding:1.2rem">
+            <div style="display:grid;gap:10px">
+              <button onclick="showPrincipalPage('release')"
+                style="background:var(--brick-red);color:var(--white);border:none;padding:12px 16px;border-radius:var(--radius);font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:var(--font-heading);letter-spacing:.06em;text-transform:uppercase;transition:var(--transition)">
+                ✅ Release Grade Results
+              </button>
+              <button onclick="showPrincipalPage('dept-accounts')"
+                style="background:var(--cream);color:var(--brick-red);border:1px solid var(--cream-dark);padding:12px 16px;border-radius:var(--radius);font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:var(--font-heading);letter-spacing:.06em;text-transform:uppercase">
+                🏫 Departmental Accounts
+              </button>
+              <button onclick="showPrincipalPage('course-accounts')"
+                style="background:var(--cream);color:var(--maroon);border:1px solid var(--cream-dark);padding:12px 16px;border-radius:var(--radius);font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:var(--font-heading);letter-spacing:.06em;text-transform:uppercase">
+                📚 Course Accounts
+              </button>
+              <button onclick="showPrincipalPage('grades')"
+                style="background:var(--cream);color:var(--brick-red);border:1px solid var(--cream-dark);padding:12px 16px;border-radius:var(--radius);font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:var(--font-heading);letter-spacing:.06em;text-transform:uppercase">
+                📄 Submission Preview
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DEPARTMENTAL ACCOUNTS ── -->
+    <div class="page" id="pp-dept-accounts">
+      <div class="page-title">Departmental Accounts</div>
+      <div class="page-sub">Manage HOD accounts linked to each department.</div>
+      <div class="dept-account-grid" id="p-hod-cards"></div>
+      <div class="card" style="padding:1.5rem;margin-top:1rem">
+        <div class="card-head"><h3>Add / Replace Departmental Account</h3></div>
+        <div style="display:grid;gap:1rem;margin-top:1rem">
+          <div class="field"><label>Department</label><select class="finput" id="p-hod-dept"><option value="">Select department...</option><option value="engineering">Engineering &amp; Technology</option><option value="construction">Building &amp; Construction</option><option value="beauty">Beauty &amp; Fashion</option><option value="ict">ICT &amp; Computer Studies</option></select></div>
+          <div class="field"><label>HOD Email</label><input class="finput" id="p-hod-email" type="email" placeholder="hod@example.com"/></div>
+          <div class="field"><label>HOD Name</label><input class="finput" id="p-hod-name" placeholder="Jane Doe"/></div>
+          <p style="font-size:12px;color:var(--text-muted);">HOD accounts are linked to departments and share the standard HOD password.</p>
+          <button class="submit-btn" style="width:auto;" onclick="addHodAccount()">Save Department Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COURSE ACCOUNTS ── -->
+    <div class="page" id="pp-course-accounts">
+      <div class="page-title">Course Accounts</div>
+      <div class="page-sub">Manage course accounts and department linkage for grade flow.</div>
+      <div class="card" style="overflow-x:auto;margin-bottom:1rem">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Course</th><th>Department</th><th>Linked HOD</th><th>Status</th><th>Account</th><th>Action</th></tr>
+          </thead>
+          <tbody id="p-course-body"></tbody>
+        </table>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div class="card-head"><h3>Add Course Account</h3></div>
+        <div style="display:grid;gap:1rem;margin-top:1rem">
+          <div class="field"><label>Course Name</label><input class="finput" id="p-course-name" placeholder="New course account name"/></div>
+          <div class="field"><label>Department</label><select class="finput" id="p-course-dept"><option value="">Assign to department...</option><option value="engineering">Engineering &amp; Technology</option><option value="construction">Building &amp; Construction</option><option value="beauty">Beauty &amp; Fashion</option><option value="ict">ICT &amp; Computer Studies</option></select></div>
+          <p style="font-size:12px;color:var(--text-muted);">Course accounts are reviewed by departments, then submitted to you for release.</p>
+          <button class="submit-btn" style="width:auto;" onclick="addCourseAccount()">Add Course Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GRADE SHEETS ── -->
+    <!-- ── PENDING SIGNUPS ── -->
+    <div class="page" id="pp-pending">
+      <div class="page-title">Pending Student Signups</div>
+      <div class="page-sub">Approve or reject newly registered students awaiting verification.</div>
+      <div class="card">
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Email</th><th>Adm. No.</th><th>Course</th><th>Submitted</th><th>Action</th></tr>
+            </thead>
+            <tbody id="p-pending-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="pp-grades">
+      <div class="page-title">Grade Sheets by Department</div>
+      <div class="page-sub">Review all submitted exam scores from HODs</div>
+      <div id="principal-grade-sheets"></div>
+    </div>
+
+    <!-- ── ALL STUDENTS ── -->
+    <div class="page" id="pp-students">
+      <div class="page-title">All Enrolled Students</div>
+      <div class="page-sub">Complete student register across all four departments</div>
+      <div class="card">
+        <div class="card-head"><h3 id="p-all-students-count">All Students</h3></div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Adm. No.</th><th>Course</th><th>Department</th><th>Email</th><th>Action</th></tr>
+            </thead>
+            <tbody id="p-students-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RELEASE RESULTS ── -->
+    <div class="page" id="pp-release">
+      <div class="page-title">Release Results to Students</div>
+      <div class="page-sub">Approve and publish grade results — once released, students can view their scores</div>
+      <div id="release-dept-cards" style="display:grid;gap:12px;max-width:620px"></div>
+    </div>
+
+  </div><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-logo">Muteremuko VTC</div>
+  <p>Principal portal for managing student verification, HOD accounts, course workflows, and grade release across Muteremuko VTC programmes.</p>
+  <p>Khalaba Ward · Bungoma County · <a href="mailto:muteremukovtc@gmail.com">muteremukovtc@gmail.com</a></p>
+  <p class="site-footer-sub">© 2026 Muteremuko VTC — County Government of Bungoma</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="portal.js"></script>
+<script>
+  // Guard + initial load
+  requireSession('principal');
+  refreshPrincipal();
+</script>
+</body>
+</html>

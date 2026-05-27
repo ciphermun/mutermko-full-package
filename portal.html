@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Muteremuko VTC — Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="portal.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation" aria-label="Main Navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand" aria-label="Muteremuko VTC Home">
+      <img src="https://munroemil6-bot.github.io/Mutermko-VTC/logo.jpeg" class="nav-logo" alt="Muteremuko VTC Logo" onerror="this.style.background='var(--brick-red)';this.removeAttribute('onerror')"/>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Muteremuko VTC</span>
+        <span class="nav-brand-sub">Bungoma County</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li class="nav-cta"><a href="admissions.html">Apply Now</a></li>
+      <li><a href="#" class="btn-signin" onclick="openModal()">Sign In</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="courses.html">📚 Courses</a>
+  <a href="departments.html">🏫 Departments</a>
+  <a href="admissions.html">📋 Admissions</a>
+  <a href="#" onclick="openModal();toggleMobileMenu()">🔑 Sign In to Portal</a>
+</div>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce-bar">
+  <span class="announce-badge">📢 Notice</span>
+  Term II 2026 registration is now open — report to the admissions office with all required documents.
+  <a href="https://munroemil6-bot.github.io/Mutermko-VTC/admissions.html" target="_blank" style="color:var(--brick-red);font-weight:700;margin-left:auto;white-space:nowrap">Apply →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-county">🏛 County Government of Bungoma</div>
+  <h1>Muteremuko <span>VTC</span><br/>Student Portal</h1>
+  <p>Access your exam results, attendance records and course information — securely, in one place. Empowering learners with practical, industry-relevant skills.</p>
+  <div class="hero-btns">
+    <button class="btn-hero-primary" onclick="openModal()">Sign In to Portal</button>
+    <a href="https://munroemil6-bot.github.io/Mutermko-VTC/admissions.html" target="_blank" class="btn-hero-outline">Apply for Admission</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">8+</div><div class="hero-stat-label">Courses</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">4</div><div class="hero-stat-label">Departments</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">NITA</div><div class="hero-stat-label">Certified</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">KSh 23K</div><div class="hero-stat-label">Annual Fees</div></div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<div style="background:var(--white);border-bottom:1px solid var(--cream-dark)">
+  <div class="section">
+    <div class="section-eyebrow">Our Departments</div>
+    <div class="section-heading">Four <span>Academic</span> Departments</div>
+    <p class="section-sub">Each department is led by a qualified Head of Department who manages student results through this portal.</p>
+    <div class="dept-cards">
+      <div class="dept-card"><div class="dept-card-icon">⚙️</div><div class="dept-card-name">Engineering & Technology</div><div class="dept-card-desc">Motor Vehicle Mechanics, Electrical Installation, Welding & Fabrication, Plumbing & Pipe Fitting.</div><div class="dept-card-hod">🔑 HOD: <strong>engineering@muteremukovtc.ac.ke</strong></div></div>
+      <div class="dept-card"><div class="dept-card-icon">🏗️</div><div class="dept-card-name">Building & Construction</div><div class="dept-card-desc">Masonry — practical bricklaying, concrete work, and construction project execution.</div><div class="dept-card-hod">🔑 HOD: <strong>construction@muteremukovtc.ac.ke</strong></div></div>
+      <div class="dept-card"><div class="dept-card-icon">💇‍♀️</div><div class="dept-card-name">Beauty & Fashion</div><div class="dept-card-desc">Hairdressing & Beauty Therapy, Dress Making, salon management and entrepreneurship.</div><div class="dept-card-hod">🔑 HOD: <strong>beauty@muteremukovtc.ac.ke</strong></div></div>
+      <div class="dept-card"><div class="dept-card-icon">🖥️</div><div class="dept-card-name">ICT & Computer Studies</div><div class="dept-card-desc">Computer Applications, MS Office packages, Networking, and Digital Literacy skills.</div><div class="dept-card-hod">🔑 HOD: <strong>ict@muteremukovtc.ac.ke</strong></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section">
+  <div class="section-eyebrow">How It Works</div>
+  <div class="section-heading">Portal <span>Workflow</span></div>
+  <div class="steps">
+    <div class="step-card"><div class="step-num">1</div><div class="step-title">Student Signs Up</div><div class="step-desc">Register with your admission number and course details to access the portal.</div></div>
+    <div class="step-card"><div class="step-num">2</div><div class="step-title">HOD Enters Grades</div><div class="step-desc">HODs log in with their official Gmail and enter scores for students by course.</div></div>
+    <div class="step-card"><div class="step-num">3</div><div class="step-title">Submitted to Principal</div><div class="step-desc">Grades are pushed to <strong>muteremukovtc@gmail.com</strong> for review and approval.</div></div>
+    <div class="step-card"><div class="step-num">4</div><div class="step-title">Results Released</div><div class="step-desc">After the Principal approves, results become visible in each student's portal.</div></div>
+  </div>
+</div>
+
+<!-- NOTICE BOARD -->
+<div style="background:var(--white);border-top:1px solid var(--cream-dark)">
+  <div class="section">
+    <div class="section-eyebrow">Notice Board</div>
+    <div class="section-heading">Latest <span>Announcements</span></div>
+    <div class="notices">
+      <div class="notice urgent"><div class="notice-icon">🔴</div><div><div class="notice-title">Term I Exam Results — Pending</div><div class="notice-body">HODs are entering scores. Results will be released by the Principal after review.</div><div class="notice-date">20 May 2026</div></div></div>
+      <div class="notice info"><div class="notice-icon">📘</div><div><div class="notice-title">Term II 2026 Registration Open</div><div class="notice-body">Fee: KSh 7,500 via KCB Paybill 522522, A/C 1238473288. Bring receipt to admissions.</div><div class="notice-date">15 May 2026</div></div></div>
+      <div class="notice gold"><div class="notice-icon">📋</div><div><div class="notice-title">NITA Examinations — July 2026</div><div class="notice-body">Practical assessments must be completed before 30 June 2026. See your HOD.</div><div class="notice-date">10 May 2026</div></div></div>
+      <div class="notice"><div class="notice-icon">💳</div><div><div class="notice-title">Student ID Cards Ready</div><div class="notice-body">Students who paid the KSh 100 ID fee can collect from the administration office.</div><div class="notice-date">5 May 2026</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div>
+    <div class="site-footer-logo">Muteremuko VTC</div>
+    <p class="footer-brief">Portal for student registration, Principal verification, course access and grade release for learners and administrators.</p>
+    <p style="font-size:12px;color:rgba(245,237,214,0.6);margin-top:6px">Khalaba Ward, Muteremuko Slaughterhouse Area, Bungoma Town</p>
+  </div>
+  <div class="sf-contact">
+    <div style="font-weight:700;margin-bottom:6px">Contact</div>
+    <div>📱 <a href="https://wa.me/2540703966177" target="_blank">0703 966 177</a></div>
+    <div>✉️ <a href="mailto:muteremukovtc@gmail.com">muteremukovtc@gmail.com</a></div>
+    <div style="margin-top:8px;font-size:13px;color:rgba(245,237,214,0.9)">Admin contact: Principal — muteremukovtc@gmail.com</div>
+    <p class="site-footer-sub">© <span class="auto-year">2026</span> Muteremuko VTC — County Government of Bungoma</p>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-logo-row">
+        <img src="https://munroemil6-bot.github.io/Mutermko-VTC/logo.jpeg" class="modal-logo" alt="MVTC" onerror="this.style.background='var(--brick-red)';this.removeAttribute('onerror')"/>
+        <div><div class="modal-brand-name">Muteremuko VTC</div><div class="modal-brand-sub">Student & Staff Portal</div></div>
+      </div>
+      <div class="modal-tabs">
+        <button class="mtab active" id="tab-signin" onclick="switchModalTab('signin')">Sign In</button>
+        <button class="mtab" id="tab-signup" onclick="switchModalTab('signup')">Sign Up</button>
+      </div>
+    </div>
+
+    <!-- SIGN IN PANEL -->
+    <div class="modal-body" id="panel-signin">
+      <div class="demo-hint">
+        <strong>Demo accounts:</strong><br/>
+        🎓 Student: alice@gmail.com / demo1234<br/>
+        🏫 HOD: engineering@muteremukovtc.ac.ke / hod2026<br/>
+        👩‍💼 Principal: muteremukovtc@gmail.com / principal2026
+      </div>
+      <!-- Social login disabled: students must register with email and wait for Principal verification -->
+      <div class="div-row"><div class="div-line"></div><span class="div-txt">or sign in with email</span><div class="div-line"></div></div>
+      <div class="field"><label>Email Address</label><input class="finput" id="si-email" type="email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')document.getElementById('si-pass').focus()"/><div class="err-txt" id="si-email-err" style="display:none"></div></div>
+      <div class="field"><label>Password</label><input class="finput" id="si-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')handleSignIn()"/><div class="err-txt" id="si-pass-err" style="display:none"></div></div>
+      <div class="global-err" id="si-global-err"></div>
+      <button class="submit-btn" onclick="handleSignIn()">Sign In to Portal</button>
+      <p class="footer-txt">New student? <span class="footer-link" onclick="switchModalTab('signup')">Create account</span></p>
+    </div>
+
+    <!-- SIGN UP PANEL -->
+    <div class="modal-body" id="panel-signup" style="display:none">
+      <div class="signup-note" style="margin-bottom:1rem;font-size:13px;color:var(--text-mid);line-height:1.6;">
+        Only students may self-register here. HOD accounts and course assignments are created and managed by the Principal at <strong>muteremukovtc@gmail.com</strong>.
+      </div>
+      <!-- Social login removed for sign-up: require email registration -->
+      <div class="div-row"><div class="div-line"></div><span class="div-txt">or register with email & course</span><div class="div-line"></div></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>First Name</label><input class="finput" id="su-fname" placeholder="Jane"/><div class="err-txt" id="su-fname-err" style="display:none"></div></div>
+        <div class="field"><label>Last Name</label><input class="finput" id="su-lname" placeholder="Doe"/></div>
+      </div>
+      <div class="field"><label>Email Address</label><input class="finput" id="su-email" type="email" placeholder="your@email.com"/><div class="err-txt" id="su-email-err" style="display:none"></div></div>
+      <div id="adm-field" class="field"><label>Admission / Student No.</label><input class="finput" id="su-adm" placeholder="e.g. MVTC/2024/001"/><div class="err-txt" id="su-adm-err" style="display:none"></div></div>
+      <div id="course-field" class="field"><label>Course / Programme</label><select class="finput" id="su-course"><option value="">Select course...</option><option>Motor Vehicle Mechanics</option><option>Electrical Installation</option><option>Welding &amp; Fabrication</option><option>Plumbing &amp; Pipe Fitting</option><option>Masonry</option><option>Hairdressing &amp; Beauty Therapy</option><option>Dress Making</option><option>Computer Studies (ICT)</option></select><div class="err-txt" id="su-course-err" style="display:none"></div></div>
+      <div class="field"><label>Password</label><input class="finput" id="su-pass" type="password" placeholder="Min. 8 characters"/><div class="err-txt" id="su-pass-err" style="display:none"></div></div>
+      <div class="global-err" id="su-global-err"></div>
+      <button class="submit-btn" onclick="handleSignUp()">Create Student Account</button>
+      <p class="footer-txt">Already registered? <span class="footer-link" onclick="switchModalTab('signin')">Sign in</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="portal.js"></script>
+</body>
+</html>
